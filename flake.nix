@@ -7,6 +7,7 @@
     home-manager.url = "github:nix-community/home-manager/master";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
     stylix.url = "github:nix-community/stylix";
+    sops-nix.url = "github:Mic92/sops-nix";
 
     kix = {
       url = "github:jt0w/kix";
@@ -14,15 +15,10 @@
     };
 
     neovim-config.url = "github:jt0w/.nvim";
-    emacs-config.url = "github:jt0w/.emacs";
+    emacs-config.url = "/home/lukas/.emacs";
 
     musnix = {
       url = "github:musnix/musnix";
-    };
-
-    minimal-tmux = {
-      url = "github:niksingh710/minimal-tmux-status";
-      inputs.nixpkgs.follows = "nixpkgs";
     };
 
     arkenfox = {
@@ -37,50 +33,60 @@
     stylix,
     ...
   }: let
-    system = "x86_64-linux";
+    system = builtins.currentSystem;
     lib = nixpkgs.lib;
     pkgs = nixpkgs.legacyPackages.${system};
     flake-dir = ./.;
-    overlays = [
-    ];
-    theme = "tender";
-    polarity = "dark";
     user = "lukas";
+    systems = lib.mapAttrsToList (name: type:
+      if type == "directory"
+      then name
+      else null) (lib.readDir ./systems);
   in {
-    nixosConfigurations = {
-      nixos = lib.nixosSystem {
-        specialArgs = {
-          inherit inputs;
-          inherit overlays;
-          inherit flake-dir;
-          inherit theme;
-          inherit polarity;
-        };
-        modules = [
-          ./configuration.nix
-          stylix.nixosModules.stylix
-          inputs.musnix.nixosModules.musnix
-        ];
-      };
-    };
-    homeConfigurations.${user} = home-manager.lib.homeManagerConfiguration {
-      inherit pkgs;
-      modules = [
-        stylix.homeModules.stylix
-        inputs.nur.modules.homeManager.default
-        inputs.arkenfox.hmModules.arkenfox
+    nixosConfigurations = builtins.listToAttrs (
+      map (system: {
+        name = system;
+        value = lib.nixosSystem {
+          specialArgs = {
+            inherit inputs;
+            inherit flake-dir;
+            inherit user;
+          };
+          modules = [
+            {config.networking.hostName = system;}
+            (./systems + "/${system}/configuration.nix")
+            (./systems + "/${system}/hardware-configuration.nix")
 
-        ./home.nix
-      ];
-      extraSpecialArgs = {
-        inherit inputs;
-        inherit overlays;
-        inherit flake-dir;
-        inherit system;
-        inherit theme;
-        inherit polarity;
-        inherit user;
-      };
-    };
+            stylix.nixosModules.stylix
+            inputs.musnix.nixosModules.musnix
+
+            ./modules/nixos
+            ./modules/shared
+
+            inputs.home-manager.nixosModules.home-manager
+            {
+              home-manager = {
+                extraSpecialArgs = {
+                  private = import ./private.nix;
+                  inherit inputs;
+                  inherit flake-dir;
+                  inherit user;
+                };
+                users.${user}.imports = [
+                  inputs.stylix.homeModules.stylix
+                  inputs.arkenfox.hmModules.arkenfox
+                  inputs.sops-nix.homeManagerModules.sops
+                  inputs.nur.modules.homeManager.default
+                  ./modules/hm
+                  ./modules/shared
+                  (./systems + "/${system}/home.nix")
+                ];
+              };
+            }
+          ];
+        };
+      })
+      systems
+    );
   };
 }
