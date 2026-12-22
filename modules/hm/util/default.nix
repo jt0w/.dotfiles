@@ -44,5 +44,8 @@ in {
       kicad
       (pkgs.python3.withPackages (ps: [ps.kicad-python]))
     ];
+
+	services.udiskie.enable = true;
+	services.ssh-agent.enable = true;
   };
 }

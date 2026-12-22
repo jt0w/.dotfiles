@@ -33,13 +33,4 @@
     PRIVATE_EMAIL_ADDRESS = private.emailAddress;
     ISERV_EMAIL_ADDRESS = private.iservEmail;
   };
-
-  dconf.settings = {
-    "org/virt-manager/virt-manager/connections" = {
-      autoconnect = ["qemu:///system"];
-      uris = ["qemu:///system"];
-    };
-  };
-  services.udiskie.enable = true;
-  services.ssh-agent.enable = true;
 }

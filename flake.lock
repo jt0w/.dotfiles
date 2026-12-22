@@ -96,8 +96,8 @@
         "nixpkgs": "nixpkgs_2"
       },
       "locked": {
-        "lastModified": 1797853873,
-        "narHash": "sha256-5DS/zS6rQbxyIn2BYGi4Je4evs6F53hi0Wy8K+u51Ms=",
+        "lastModified": 1797977564,
+        "narHash": "sha256-z/Vmbrg6VhJHvViPd3Q+hlYmvLiV4nWrvfgc7vJndH8=",
         "path": "/home/lukas/.emacs",
         "type": "path"
       },
