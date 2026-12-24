@@ -30,6 +30,14 @@ in {
             path = "/home/${user}/org";
             devices = ["phone" "nox" "dies"];
           };
+		  "Dotfiles" = {
+			path = "/home/${user}/.dotfiles";
+            devices = ["nox" "dies"];
+		  };
+		  "Emacs" = {
+			path = "/home/${user}/.emacs";
+            devices = ["nox" "dies"];
+		  };
         };
       };
     };
