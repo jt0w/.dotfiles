@@ -28,7 +28,8 @@
     games.enable = true;
     misc.enable = true;
     util.enable = true;
-	virtualisation.enable = true;
+    virtualisation.enable = true;
+    direnv.enable = true;
   };
 
   home.sessionVariables = {
