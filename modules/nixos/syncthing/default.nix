@@ -28,7 +28,7 @@ in {
         folders = {
           "Org" = {
             path = "/home/${user}/org";
-            devices = ["phone"];
+            devices = ["phone" "nox" "dies"];
           };
         };
       };

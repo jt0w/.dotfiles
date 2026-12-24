@@ -19,16 +19,20 @@ in {
           email = "108518296+jt0w@users.noreply.github.com";
           name = "jt0w";
         };
-        credentials = {
-          "https://github.com".helper = "!/home/lukas/.nix-profile/bin/gh auth git-credential";
-          "https://gist.github.com".helper = "!/home/lukas/.nix-profile/bin/gh auth git-credential";
-        };
       };
     };
+
+    programs.gh = {
+	  enable = true;
+      gitCredentialHelper.enable = true;
+    };
+
     home.packages = with pkgs; [
       git-extras
       git-crypt
-      gh
     ];
   };
 }
+
+
+
