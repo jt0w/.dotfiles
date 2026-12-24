@@ -15,7 +15,7 @@
     };
 
     neovim-config.url = "github:jt0w/.nvim";
-    emacs-config.url = "/home/lukas/.emacs";
+    emacs-config.url = "github:jt0w/.emacs";
 
     musnix = {
       url = "github:musnix/musnix";

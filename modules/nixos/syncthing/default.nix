@@ -21,7 +21,9 @@ in {
       openDefaultPorts = true;
       settings = {
         devices = {
-          "phone" = {id = "R25NAOZ-I3R6WY5-I4YR44C-5EESYOV-QTJ7EYG-TAHZ5PO-DKDRDVL-UAQONAY";};
+          "phone" = { id = "R25NAOZ-I3R6WY5-I4YR44C-5EESYOV-QTJ7EYG-TAHZ5PO-DKDRDVL-UAQONAY"; };
+		  "dies"=	{ id = "UDLCAX4-TWOPFGU-HSC3YZS-6K7VFHS-3AUU5QR-HROFANM-4AX4WQO-54KENAG"; };
+		  "nox" =	{ id = "JNN7QIV-QZYCHVM-2C3JFL7-2Y5T6I3-OLDEFCD-ULPNRQT-HAJVDAP-BUHP6QT"; };
         };
         folders = {
           "Org" = {
